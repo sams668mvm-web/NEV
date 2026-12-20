@@ -1,1 +1,41 @@
-
+name: Build NeVZapret
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish
+        shell: pwsh
+        run: dotnet publish "NeVZapret.csproj" -c Release -r win-x64 --self-contained false -o "publish"
+      - name: Bundle Zapret engine from repository
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path . -Recurse -File -Include winws2.exe,winws.exe -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -notmatch '[\\/](publish|obj|\.git)[\\/]' } | Select-Object -First 1
+          if (-not $exe) { Write-Host "Папка с Zapret в репозитории не найдена: движок не встраивается."; exit 0 }
+          $dir = $exe.Directory
+          if ($dir.Name -ieq "bin") { $dir = $dir.Parent }
+          Write-Host "Встраиваем движок из: $($dir.FullName)"
+          New-Item -ItemType Directory -Force -Path "publish/engine" | Out-Null
+          Copy-Item -Path (Join-Path $dir.FullName "*") -Destination "publish/engine" -Recurse -Force
+          Get-ChildItem "publish/engine" -Recurse -Filter "*.backup" | Remove-Item -Force
+          "Источник: $($dir.Name); коммит: $env:GITHUB_SHA" | Set-Content "publish/engine/ENGINE_VERSION.txt"
+      - name: Bundle Telegram proxy
+        shell: pwsh
+        run: |
+          if (Test-Path "tg-ws-proxy") {
+            New-Item -ItemType Directory -Force -Path "publish/tg-ws-proxy" | Out-Null
+            Copy-Item -Path "tg-ws-proxy/*" -Destination "publish/tg-ws-proxy" -Recurse -Force
+            (Get-FileHash "publish/tg-ws-proxy/TgWsProxy_windows.exe" -Algorithm SHA256).Hash
+          } else { Write-Host "tg-ws-proxy не найден в репозитории: пропуск." }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NeVZapret-win-x64
+          path: publish/
