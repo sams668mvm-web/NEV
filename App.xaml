@@ -1,0 +1,44 @@
+<Application x:Class="NeVZapret.App"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Application.Resources>
+  <SolidColorBrush x:Key="Bg" Color="#090613"/>
+  <SolidColorBrush x:Key="Panel" Color="#1A1128"/>
+  <SolidColorBrush x:Key="Accent" Color="#D16BFF"/>
+  <SolidColorBrush x:Key="Muted" Color="#B7A5D0"/>
+  <Style TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#F4EDFC"/>
+   <Setter Property="FontFamily" Value="Segoe UI Variable Display"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#F4EDFC"/>
+   <Setter Property="Background" Value="#35204D"/>
+   <Setter Property="BorderBrush" Value="#8745B7"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="13,8"/>
+   <Setter Property="Margin" Value="4"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontFamily" Value="Segoe UI Variable Display"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Foreground" Value="#F4EDFC"/>
+   <Setter Property="Background" Value="#100A1A"/>
+   <Setter Property="BorderBrush" Value="#65428A"/>
+   <Setter Property="Padding" Value="9"/>
+   <Setter Property="CaretBrush" Value="#D16BFF"/>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Foreground" Value="#F4EDFC"/>
+   <Setter Property="Background" Value="#211632"/>
+   <Setter Property="BorderBrush" Value="#65428A"/>
+   <Setter Property="Padding" Value="7"/>
+  </Style>
+  <Style TargetType="Expander">
+   <Setter Property="Foreground" Value="#F4EDFC"/>
+   <Setter Property="FontFamily" Value="Segoe UI Variable Display"/>
+   <Setter Property="FontSize" Value="18"/>
+   <Setter Property="Background" Value="#211632"/>
+   <Setter Property="Padding" Value="14"/>
+  </Style>
+ </Application.Resources>
+</Application>

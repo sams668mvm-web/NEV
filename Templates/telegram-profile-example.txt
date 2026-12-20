@@ -1,0 +1,15 @@
+ПРИМЕР профиля для Telegram Desktop (не проверен на вашей сети, подстройте под свой рабочий профиль).
+
+1. Скопируйте Templates\telegram-ipset.txt в папку lists вашего bundle zapret
+   (рядом с list-general.txt). Диапазоны взяты из официального списка Telegram
+   (core.telegram.org/resources/cidr.txt); при необходимости обновите их оттуда.
+
+2. Добавьте этот блок к вашим рабочим аргументам через "--new"
+   (или поставьте его первым, если других профилей нет). Если у вас уже есть
+   --wf-tcp / --wf-udp, объедините порты в одном списке (80,443,5222 для TCP).
+
+--wf-tcp=80,443,5222 --filter-tcp=80,443,5222 --ipset="%LISTS%telegram-ipset.txt" --dpi-desync=fake,multisplit --dpi-desync-split-seqovl=681 --dpi-desync-split-pos=1 --dpi-desync-fooling=badseq --dpi-desync-repeats=8
+
+3. Нажмите «Диагностика» → «Проверить Telegram» и сравните с выключенным движком.
+   Если Telegram Desktop по-прежнему не подключается, значит блокировка не лечится
+   одним desync на этих IP, и рядом с Zapret понадобится прокси (MTProto/SOCKS5 в самом Telegram).
