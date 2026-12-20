@@ -13,6 +13,19 @@ public partial class MainWindow
 {
     private CancellationTokenSource? _autoSelectCts;
 
+    /// <summary>
+    /// Zapret 2 ищет blob-файлы (bin\tls_clienthello_*.bin) относительно рабочей папки, поэтому она должна быть корнем пака
+    /// (где лежат bin и lua), а не папкой bin. Так же запускает service.bat.
+    /// </summary>
+    private static string WorkingDirectoryFor(string exe)
+    {
+        var exeDir = Path.GetDirectoryName(exe)!;
+        var parent = Directory.GetParent(exeDir)?.FullName;
+        if (parent is not null && Directory.Exists(Path.Combine(parent, "lua"))) return parent;
+        if (Directory.Exists(Path.Combine(exeDir, "lua"))) return exeDir;
+        return exeDir;
+    }
+
     /// <summary>Перебирает найденные .bat-профили: запускает движок, проверяет YouTube и Discord, останавливается на первом рабочем.</summary>
     private async void AutoSelectButton_Click(object sender, RoutedEventArgs e)
     {
@@ -67,7 +80,7 @@ public partial class MainWindow
                 try
                 {
                     _lastExecutable = exe;
-                    _lastWorkingDirectory = Path.GetDirectoryName(exe)!;
+                    _lastWorkingDirectory = WorkingDirectoryFor(exe);
                     _lastArguments = candidate.Arguments;
                     await _engine.StartAsync(exe, _lastWorkingDirectory, candidate.Arguments);
                     await Task.Delay(2000, token);

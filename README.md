@@ -1,4 +1,4 @@
-# NeVZapret 1.8.0
+# NeVZapret 1.8.1
 
 WPF (.NET 8) оболочка для движка Zapret 2 (winws2.exe) для личного использования.
 

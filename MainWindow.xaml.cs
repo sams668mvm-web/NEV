@@ -428,7 +428,7 @@ public partial class MainWindow : Window
 
             _restartAttempts = 0;
             _lastExecutable = _detection.ExecutablePath;
-            _lastWorkingDirectory = Path.GetDirectoryName(_detection.ExecutablePath)!;
+            _lastWorkingDirectory = WorkingDirectoryFor(_detection.ExecutablePath);
             _lastArguments = expanded;
             AddLog("Аргументы запуска: " + expanded);
             AddLog(TelegramLists.Ensure(_detection.BundleDirectory));

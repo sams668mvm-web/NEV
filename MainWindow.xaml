@@ -24,7 +24,7 @@
        <TextBlock Text="СИСТЕМА ГОТОВА" Foreground="#5BFFA0" FontSize="14" FontWeight="Bold"/>
       </StackPanel>
      </Border>
-     <TextBlock Grid.Column="2" Text="v1.8.0" Foreground="#B9A6D0" FontSize="14" VerticalAlignment="Center"/>
+     <TextBlock Grid.Column="2" Text="v1.8.1" Foreground="#B9A6D0" FontSize="14" VerticalAlignment="Center"/>
     </Grid>
     <!-- Main content -->
     <Grid Grid.Row="1">

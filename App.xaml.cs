@@ -40,7 +40,7 @@ public partial class App : Application
         // Окно может быть не показано (запуск в трее), поэтому завершение — только явное.
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        const string mutexName = @"Local\NeVZapret_SingleInstance_v180";
+        const string mutexName = @"Local\NeVZapret_SingleInstance_v181";
         _instanceMutex = new Mutex(initiallyOwned: true, mutexName, out bool createdNew);
         _ownsMutex = createdNew;
         if (!createdNew)
